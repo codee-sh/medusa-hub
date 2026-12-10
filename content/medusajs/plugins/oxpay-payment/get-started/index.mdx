@@ -1,0 +1,51 @@
+---
+title: OxPay Crypto Payment Provider
+sidebarTitle: Get started
+---
+
+# OxPay Crypto Payment Provider for Medusa v2
+
+Accept **USDT (TRC-20, TON, BEP-20, Polygon, Arbitrum, Base, ERC-20), USDC, TON, SOL, BTC & more** in Medusa v2 with **0.5% flat fee**, **zero KYC**, and **optional Non-Custodial Direct Wallet** or **Custodial Vault** settlement.
+
+- **GitHub Repository:** [https://github.com/Oxchanger/oxpay-medusa](https://github.com/Oxchanger/oxpay-medusa)
+- **Package Name:** `@oxlabs/medusa-payment-oxpay`
+- **License:** MIT
+- **Merchant Portal & Docs:** [https://oxwallet.app/oxpay](https://oxwallet.app/oxpay)
+
+## Installation
+
+```bash
+npm install @oxlabs/medusa-payment-oxpay
+```
+
+## Configuration (`medusa-config.ts`)
+
+```ts
+modules: [
+  {
+    resolve: "@medusajs/medusa/payment",
+    options: {
+      providers: [
+        {
+          resolve: "@oxlabs/medusa-payment-oxpay/providers/oxpay",
+          id: "oxpay",
+          options: {
+            apiUrl: process.env.OXPAY_API_URL || "https://oxwallet.app",
+            apiKey: process.env.OXPAY_API_KEY,
+            webhookSecret: process.env.OXPAY_WEBHOOK_SECRET,
+            custodyMode: process.env.OXPAY_CUSTODY_MODE || "",
+          },
+        },
+      ],
+    },
+  },
+]
+```
+
+## Webhook Verification
+
+Configure your OxPay Webhook URL in [OxWallet Merchant Hub](https://oxwallet.app/#oxpay) to:
+
+`https://your-medusa-backend.com/hooks/payment/oxpay_oxpay`
+
+Every webhook payload is verified using constant-time `HMAC-SHA256` (`crypto.timingSafeEqual`) over `{X-OxPay-Timestamp}.{raw_body}`.
